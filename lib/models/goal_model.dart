@@ -19,7 +19,8 @@ class GoalModel {
   final String? walletName;
   final String notes;
 
-  double get progress => targetAmount == 0 ? 0 : (savedAmount / targetAmount).clamp(0, 1);
+  double get progress =>
+      targetAmount == 0 ? 0 : (savedAmount / targetAmount).clamp(0, 1);
   bool get isCompleted => savedAmount >= targetAmount;
 
   GoalModel copyWith({
@@ -45,24 +46,24 @@ class GoalModel {
   }
 
   Map<String, Object?> toMap() => {
-        'id': id,
-        'name': name,
-        'target_amount': targetAmount,
-        'saved_amount': savedAmount,
-        'deadline': deadline.toIso8601String(),
-        'wallet_id': walletId,
-        'wallet_name': walletName,
-        'notes': notes,
-      };
+    'id': id,
+    'name': name,
+    'target_amount': targetAmount,
+    'saved_amount': savedAmount,
+    'deadline': deadline.toIso8601String(),
+    'wallet_id': walletId,
+    'wallet_name': walletName,
+    'notes': notes,
+  };
 
   factory GoalModel.fromMap(Map<String, Object?> map) => GoalModel(
-        id: map['id'] as int?,
-        name: map['name'] as String,
-        targetAmount: (map['target_amount'] as num).toDouble(),
-        savedAmount: (map['saved_amount'] as num).toDouble(),
-        deadline: DateTime.parse(map['deadline'] as String),
-        walletId: map['wallet_id'] as int?,
-        walletName: map['wallet_name'] as String?,
-        notes: map['notes'] as String? ?? '',
-      );
+    id: map['id'] as int?,
+    name: map['name'] as String,
+    targetAmount: (map['target_amount'] as num).toDouble(),
+    savedAmount: (map['saved_amount'] as num).toDouble(),
+    deadline: DateTime.parse(map['deadline'] as String),
+    walletId: map['wallet_id'] as int?,
+    walletName: map['wallet_name'] as String?,
+    notes: map['notes'] as String? ?? '',
+  );
 }

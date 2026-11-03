@@ -13,7 +13,13 @@ class TransactionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = transaction.isIncome ? Colors.green : Colors.red;
+    final color = transaction.isAdjustment
+        ? Colors.orange
+        : transaction.isTransfer
+        ? Colors.blue
+        : transaction.isIncome
+        ? Colors.green
+        : Colors.red;
     return Card(
       child: ListTile(
         onTap: onTap,
@@ -21,12 +27,26 @@ class TransactionTile extends StatelessWidget {
         leading: CircleAvatar(
           backgroundColor: color.withValues(alpha: .12),
           foregroundColor: color,
-          child: Icon(categoryIcon(transaction.category)),
+          child: Icon(
+            transaction.isAdjustment
+                ? Icons.balance_rounded
+                : transaction.isTransfer
+                ? Icons.sync_alt_rounded
+                : categoryIcon(transaction.category),
+          ),
         ),
-        title: Text(transaction.note.isEmpty ? transaction.category : transaction.note, maxLines: 1, overflow: TextOverflow.ellipsis),
-        subtitle: Text('${transaction.walletName} · ${shortDate(transaction.date)}'),
+        title: Text(
+          transaction.note.isEmpty ? transaction.category : transaction.note,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        subtitle: Text(
+          '${transaction.isTransfer ? '${transaction.walletName} → ${transaction.destinationWalletName ?? 'Wallet'}' : transaction.walletName} - ${shortDate(transaction.date)}'
+          '${transaction.excludeFromBudget ? ' - Excluded from budget' : ''}'
+          '${transaction.isBudgetSpread ? ' - ${transaction.budgetInstallments} ${transaction.budgetSpreadType} budget installments' : ''}',
+        ),
         trailing: Text(
-          '${transaction.isIncome ? '+' : '-'}${money(transaction.amount)}',
+          '${transaction.isTransfer ? '' : (transaction.type == 'adjustment_in' || transaction.isIncome ? '+' : '-')}${money(transaction.amount)}',
           style: TextStyle(color: color, fontWeight: FontWeight.w800),
         ),
       ),

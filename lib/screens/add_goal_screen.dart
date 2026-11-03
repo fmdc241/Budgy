@@ -38,7 +38,11 @@ class _AddGoalScreenState extends State<AddGoalScreen> {
     super.didChangeDependencies();
     final goal = widget.goal;
     if (goal != null && wallet == null) {
-      wallet = context.read<AppProvider>().wallets.where((w) => w.id == goal.walletId).firstOrNull;
+      wallet = context
+          .read<AppProvider>()
+          .wallets
+          .where((w) => w.id == goal.walletId)
+          .firstOrNull;
     }
   }
 
@@ -46,39 +50,88 @@ class _AddGoalScreenState extends State<AddGoalScreen> {
   Widget build(BuildContext context) {
     final app = context.watch<AppProvider>();
     return Scaffold(
-      appBar: AppBar(title: Text(widget.goal == null ? 'Add goal' : 'Edit goal')),
+      appBar: AppBar(
+        title: Text(widget.goal == null ? 'Add goal' : 'Edit goal'),
+      ),
       body: Form(
         key: formKey,
         child: ListView(
           padding: const EdgeInsets.all(18),
           children: [
-            TextFormField(controller: name, decoration: const InputDecoration(labelText: 'Goal name'), validator: (v) => v == null || v.trim().isEmpty ? 'Add a goal name.' : null),
+            TextFormField(
+              controller: name,
+              decoration: const InputDecoration(labelText: 'Goal name'),
+              validator: (v) =>
+                  v == null || v.trim().isEmpty ? 'Add a goal name.' : null,
+            ),
             const SizedBox(height: 12),
-            TextFormField(controller: target, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Target amount', prefixText: '₱ '), validator: _amountValidator),
+            TextFormField(
+              controller: target,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(
+                labelText: 'Target amount',
+                prefixText: '₱ ',
+              ),
+              validator: _amountValidator,
+            ),
             const SizedBox(height: 12),
-            TextFormField(controller: saved, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Saved amount', prefixText: '₱ '), validator: _zeroValidator),
+            TextFormField(
+              controller: saved,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(
+                labelText: 'Saved amount',
+                prefixText: '₱ ',
+              ),
+              validator: _zeroValidator,
+            ),
             const SizedBox(height: 12),
             DropdownButtonFormField<WalletModel?>(
               value: wallet,
-              items: [const DropdownMenuItem<WalletModel?>(value: null, child: Text('No linked wallet')), ...app.wallets.map((w) => DropdownMenuItem(value: w, child: Text(w.name)))],
+              items: [
+                const DropdownMenuItem<WalletModel?>(
+                  value: null,
+                  child: Text('No linked wallet'),
+                ),
+                ...app.wallets.map(
+                  (w) => DropdownMenuItem(value: w, child: Text(w.name)),
+                ),
+              ],
               decoration: const InputDecoration(labelText: 'Linked wallet'),
               onChanged: (value) => setState(() => wallet = value),
             ),
             const SizedBox(height: 12),
-            TextField(controller: notes, decoration: const InputDecoration(labelText: 'Notes')),
+            TextField(
+              controller: notes,
+              decoration: const InputDecoration(labelText: 'Notes'),
+            ),
             const SizedBox(height: 12),
             ListTile(
-              tileColor: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: .45),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              tileColor: Theme.of(
+                context,
+              ).colorScheme.surfaceContainerHighest.withValues(alpha: .45),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
               leading: const Icon(Icons.event_rounded),
-              title: Text('Deadline: ${deadline.month}/${deadline.day}/${deadline.year}'),
+              title: Text(
+                'Deadline: ${deadline.month}/${deadline.day}/${deadline.year}',
+              ),
               onTap: () async {
-                final picked = await showDatePicker(context: context, firstDate: DateTime.now(), lastDate: DateTime(2100), initialDate: deadline);
+                final picked = await showDatePicker(
+                  context: context,
+                  firstDate: DateTime.now(),
+                  lastDate: DateTime(2100),
+                  initialDate: deadline,
+                );
                 if (picked != null) setState(() => deadline = picked);
               },
             ),
             const SizedBox(height: 20),
-            FilledButton.icon(onPressed: _save, icon: const Icon(Icons.check_rounded), label: const Text('Save')),
+            FilledButton.icon(
+              onPressed: _save,
+              icon: const Icon(Icons.check_rounded),
+              label: const Text('Save'),
+            ),
           ],
         ),
       ),
@@ -87,7 +140,9 @@ class _AddGoalScreenState extends State<AddGoalScreen> {
 
   String? _amountValidator(String? value) {
     final parsed = double.tryParse(value ?? '');
-    if (parsed == null || parsed <= 0) return 'Amount should be more than zero.';
+    if (parsed == null || parsed <= 0) {
+      return 'Amount should be more than zero.';
+    }
     return null;
   }
 
@@ -100,17 +155,17 @@ class _AddGoalScreenState extends State<AddGoalScreen> {
   Future<void> _save() async {
     if (!formKey.currentState!.validate()) return;
     await context.read<AppProvider>().saveGoal(
-          GoalModel(
-            id: widget.goal?.id,
-            name: name.text.trim(),
-            targetAmount: double.parse(target.text),
-            savedAmount: double.parse(saved.text),
-            deadline: deadline,
-            walletId: wallet?.id,
-            walletName: wallet?.name,
-            notes: notes.text.trim(),
-          ),
-        );
+      GoalModel(
+        id: widget.goal?.id,
+        name: name.text.trim(),
+        targetAmount: double.parse(target.text),
+        savedAmount: double.parse(saved.text),
+        deadline: deadline,
+        walletId: wallet?.id,
+        walletName: wallet?.name,
+        notes: notes.text.trim(),
+      ),
+    );
     if (mounted) Navigator.pop(context);
   }
 }

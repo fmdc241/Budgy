@@ -15,7 +15,9 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
     Future.delayed(const Duration(milliseconds: 1200), () {
       if (mounted) {
-        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const MainNavigationScreen()));
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (_) => const MainNavigationScreen()),
+        );
       }
     });
   }
@@ -33,15 +35,32 @@ class _SplashScreenState extends State<SplashScreen> {
               height: 112,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(28),
-                boxShadow: [BoxShadow(color: scheme.primary.withValues(alpha: .18), blurRadius: 32, offset: const Offset(0, 16))],
+                boxShadow: [
+                  BoxShadow(
+                    color: scheme.primary.withValues(alpha: .18),
+                    blurRadius: 32,
+                    offset: const Offset(0, 16),
+                  ),
+                ],
               ),
               clipBehavior: Clip.antiAlias,
-              child: Image.asset('assets/images/budgy_logo.png', fit: BoxFit.cover),
+              child: Image.asset(
+                'assets/images/budgy_logo.png',
+                fit: BoxFit.cover,
+              ),
             ),
             const SizedBox(height: 18),
-            Text('Budgy.', style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w900)),
+            Text(
+              'Budgy.',
+              style: Theme.of(
+                context,
+              ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w900),
+            ),
             const SizedBox(height: 8),
-            Text('Track your money without the headache', style: TextStyle(color: scheme.onSurfaceVariant)),
+            Text(
+              'Track your money without the headache',
+              style: TextStyle(color: scheme.onSurfaceVariant),
+            ),
           ],
         ),
       ),

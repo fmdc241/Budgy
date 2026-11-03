@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Budgy</string>
+    <string name="shortcut_add_expense_short">Expense</string>
+    <string name="shortcut_add_expense_long">Add Budgy expense</string>
+    <string name="shortcut_add_expense_disabled">Budgy shortcut unavailable</string>
+    <string name="widget_add_expense">Add expense</string>
+    <string name="widget_quick_expense_description">Budgy quick expense widget</string>
+</resources>

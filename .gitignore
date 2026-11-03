@@ -27,6 +27,8 @@ migrate_working_dir/
 **/doc/api/
 **/ios/Flutter/.last_build_id
 .dart_tool/
+.gradle-cache/
+.tmp/
 .flutter-plugins
 .flutter-plugins-dependencies
 .pub-cache/
@@ -43,3 +45,15 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Private phone data and local build/diagnostic artifacts
+/backups/
+/.tool-appdata/
+/.budgy*.xml
+*.apk
+*.aab
+*.ipa
+*.db
+*.db-journal
+*.db-wal
+*.db-shm

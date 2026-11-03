@@ -1,0 +1,15 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="add_expense"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_add_expense_short"
+        android:shortcutLongLabel="@string/shortcut_add_expense_long"
+        android:shortcutDisabledMessage="@string/shortcut_add_expense_disabled">
+        <intent
+            android:action="com.budgy.budgy.ADD_EXPENSE"
+            android:targetPackage="com.budgy.budgy"
+            android:targetClass="com.budgy.budgy.MainActivity" />
+    </shortcut>
+</shortcuts>
+
